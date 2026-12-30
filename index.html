@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 元旦 · 出深 3 天</title>
+  <meta name="description" content="2027 元旦 3 天假期，离开深圳去珠海、桂林、长沙的行程攻略与对比。">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --sub: #6e6e73;
+      --line: #d2d2d7;
+      --accent: #0071e3;
+      --warn: #9a4b00;
+      --warn-bg: #fff4e6;
+      --radius: 18px;
+      --maxw: 1040px;
+      --nav-h: 52px;
+      --tabbar-h: 60px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* 顶部导航 */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-size: 17px; font-weight: 600; }
+    .brand span { color: var(--sub); font-weight: 400; }
+    .nav-meta { font-size: 13px; color: var(--sub); white-space: nowrap; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 62vh;
+      min-height: 400px;
+      max-height: 640px;
+      overflow: hidden;
+      background: #1d1d1f;
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.62) 100%);
+    }
+    .hero-text {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px 44px;
+      color: #fff;
+    }
+    .hero-eyebrow { font-size: 14px; font-weight: 600; opacity: 0.9; margin: 0 0 8px; }
+    .hero h1 { font-size: 56px; line-height: 1.1; font-weight: 700; margin: 0 0 12px; }
+    .hero p { margin: 0; font-size: 19px; opacity: 0.92; max-width: 34em; }
+
+    /* Tab 栏 */
+    .tabbar {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 20;
+      background: rgba(245, 245, 247, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .tabbar-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 10px 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabbar-inner::-webkit-scrollbar { display: none; }
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 4px;
+      background: #e8e8ed;
+      border-radius: 12px;
+    }
+    .segmented button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      line-height: 1;
+      padding: 9px 18px;
+      border-radius: 9px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .segmented button:hover { color: var(--accent); }
+    .segmented button[aria-selected="true"] {
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      font-weight: 600;
+    }
+    .segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 布局 */
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    .panel { padding: 8px 0 72px; }
+    .panel[hidden] { display: none; }
+    .section { margin-top: 56px; }
+    .section > h2 { font-size: 32px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; }
+    .section > .lead { color: var(--sub); margin: 0 0 24px; }
+    h3 { font-size: 21px; font-weight: 600; margin: 0 0 12px; }
+    p { margin: 0 0 14px; }
+
+    .city-head { margin-top: 40px; }
+    .city-head .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; }
+    .city-head .photo img { height: 100%; object-fit: cover; }
+    .city-tag { font-size: 14px; font-weight: 600; margin: 24px 0 6px; }
+    .city-head h2 { font-size: 40px; line-height: 1.15; font-weight: 700; margin: 0 0 10px; }
+    .city-head p { color: var(--sub); font-size: 19px; margin: 0; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+    .stat { background: var(--surface); border-radius: var(--radius); padding: 20px; }
+    .stat dt { font-size: 13px; color: var(--sub); margin: 0 0 6px; }
+    .stat dd { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3; }
+    .stat dd small { display: block; font-size: 13px; font-weight: 400; color: var(--sub); margin-top: 4px; }
+
+    .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .day { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .day-label { font-size: 13px; font-weight: 600; margin: 0 0 10px; }
+    .day p { margin: 0; font-size: 16px; }
+
+    .card { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--sub); font-size: 16px; }
+
+    ul.clean { list-style: none; margin: 0; padding: 0; }
+    ul.clean li { position: relative; padding: 12px 0 12px 20px; border-bottom: 1px solid var(--line); font-size: 16px; }
+    ul.clean li:last-child { border-bottom: 0; }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 22px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+    .list-card { background: var(--surface); border-radius: var(--radius); padding: 8px 24px; }
+
+    .callout {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 16px;
+    }
+    .callout strong { color: #7a3b00; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .table-wrap { background: var(--surface); border-radius: var(--radius); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { text-align: left; padding: 14px 20px; font-size: 15px; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { font-size: 13px; font-weight: 600; color: var(--sub); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    td.nowrap { white-space: nowrap; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .gallery figure { margin: 0; }
+    .gallery .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; }
+    .gallery .photo img { height: 100%; object-fit: cover; }
+    .gallery figcaption { font-size: 13px; color: var(--sub); margin-top: 8px; }
+    .gallery.wide { grid-template-columns: repeat(3, 1fr); }
+
+    .route { background: var(--surface); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+    .route-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .route-head h3 { margin: 0; }
+    .route-head span { font-size: 14px; color: var(--sub); }
+    .route .photo { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin: 16px 0; }
+    .route .photo img { height: 100%; object-fit: cover; }
+    .route-meta { font-size: 15px; color: var(--sub); margin: 0 0 12px; }
+    .route ol { margin: 0; padding-left: 20px; font-size: 16px; }
+    .route ol li { margin-bottom: 6px; }
+
+    .verdict { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+    .verdict p:last-child { margin-bottom: 0; }
+
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 64px; color: var(--sub); font-size: 14px; }
+    footer details { margin-top: 12px; }
+    footer summary { cursor: pointer; }
+    footer .table-wrap { margin-top: 12px; }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .days, .cards, .gallery.wide { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 17px; }
+      .city-head h2 { font-size: 30px; }
+      .section > h2 { font-size: 26px; }
+      .gallery, .checklist { grid-template-columns: 1fr; }
+      .nav-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">元旦出深 <span>· 2027</span></div>
+      <div class="nav-meta">1 月 1 日 — 1 月 3 日 · 3 天不调休</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="assets/images/zhuhai-grand-theatre.jpg" alt="珠海日月贝夜景">
+    <div class="hero-text">
+      <p class="hero-eyebrow">2027 元旦 · 3 天 · 离开深圳</p>
+      <h1>珠海、桂林、长沙</h1>
+      <p>三个方向，三种玩法：海滨躺平、山水游船、城市美食。票和房只剩两天时间决定。</p>
+    </div>
+  </section>
+
+  <div class="tabbar">
+    <div class="tabbar-inner">
+      <div class="segmented" role="tablist" aria-label="目的地">
+        <button role="tab" id="tab-overview" data-target="overview" aria-controls="overview" aria-selected="true">概览</button>
+        <button role="tab" id="tab-zhuhai" data-target="zhuhai" aria-controls="zhuhai" aria-selected="false">珠海</button>
+        <button role="tab" id="tab-guilin" data-target="guilin" aria-controls="guilin" aria-selected="false">桂林</button>
+        <button role="tab" id="tab-changsha" data-target="changsha" aria-controls="changsha" aria-selected="false">长沙</button>
+        <button role="tab" id="tab-more" data-target="more" aria-controls="more" aria-selected="false">更多路线</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- 概览 -->
+    <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section">
+        <h2>先看四件事</h2>
+        <p class="lead">整理时间 2026 年 12 月 30 日，距出发只有 2 天。</p>
+        <div class="cards">
+          <div class="card">
+            <h3>票和房今晚就定</h3>
+            <p>高铁票提前 15 天开售，1/1 去程和 1/3 返程最抢手。珠海直达每天只有 3 班，桂林次之，长沙每天 86~93 班最容易抢。直达没票就买广州南中转。</p>
+          </div>
+          <div class="card">
+            <h3>三地都在降温</h3>
+            <p>12 月 30 日至 1 月 1 日冷空气影响华南，普遍降温 4~8℃。珠海最暖，桂林风最大，长沙最冷。</p>
+          </div>
+          <div class="card">
+            <h3>跨年烟花只有珠海有</h3>
+            <p>12 月 31 日长隆海洋王国开到次日 00:30，20:00 / 22:00 / 00:00 三场烟花加千架无人机；天沐琴台 23:55 还有一场免费无人机。桂林、长沙元旦没有大型跨年烟花。</p>
+          </div>
+          <div class="card">
+            <h3>珠海市区不能下水</h3>
+            <p>珠海是「城市海」，情侣路一带是泥滩和堤岸。真正的玻璃海在外岛，而元旦海面风大，跳岛要留备选。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>三地天气</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>目的地</th><th>1/1</th><th>1/2</th><th>1/3</th><th>关键风险</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="nowrap">深圳（参考）</td><td class="nowrap">多云 12~18℃</td><td class="nowrap">10~18℃</td><td class="nowrap">10~16℃</td><td>—</td></tr>
+              <tr><td class="nowrap">珠海</td><td class="nowrap">多云 13~18℃</td><td class="nowrap">10~16℃</td><td class="nowrap">10~15℃</td><td>海面阵风 7~8 级，海岛航线可能停航</td></tr>
+              <tr><td class="nowrap">桂林</td><td class="nowrap">多云 5~12℃</td><td class="nowrap">阴、短时小雨 4~9℃</td><td class="nowrap">多云间阴 6~14℃</td><td>阵风 7~8 级，游船竹筏可能停航</td></tr>
+              <tr><td class="nowrap">长沙</td><td class="nowrap">阴天间多云 2~10℃</td><td class="nowrap">小雨转阴 2~5℃</td><td class="nowrap">多云、霜冻 0~12℃</td><td>最冷，2 日有雨，3 日清晨霜冻</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>怎么选</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>对比项</th><th>珠海</th><th>桂林</th><th>长沙</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="nowrap">单程车程</td><td>约 1 小时 52 分</td><td>约 2 小时 39 分</td><td>约 2 小时 38 分</td></tr>
+              <tr><td class="nowrap">二等座</td><td>144.5 元</td><td>218 元起</td><td>376.5~451.5 元</td></tr>
+              <tr><td class="nowrap">车次</td><td>每天 3 班，最难抢</td><td>中等</td><td>每天 86~93 班</td></tr>
+              <tr><td class="nowrap">假期天气</td><td>13~18℃，最暖</td><td>5~12℃，风最大</td><td>2~10℃，最冷</td></tr>
+              <tr><td class="nowrap">天气风险</td><td>海岛可能停航</td><td>游船竹筏可能停航</td><td>降雨、霜冻</td></tr>
+              <tr><td class="nowrap">预约难度</td><td>低（除长隆）</td><td>中（象鼻山、漓江船）</td><td>高（博物院、橘子洲、岳麓山）</td></tr>
+              <tr><td class="nowrap">跨年烟花</td><td>有（三场 + 无人机）</td><td>无</td><td>无</td></tr>
+              <tr><td class="nowrap">核心体验</td><td>海滨散步、乐园、跳岛</td><td>山水、游船、竹筏</td><td>美食、citywalk、人文</td></tr>
+              <tr><td class="nowrap">人均预算</td><td>600~1500 元</td><td>800~1500 元</td><td>700~1400 元</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="verdict" style="margin-top:16px">
+          <p>只剩 2 天、又要赌天气的话，<strong>珠海最稳</strong>：车程最短、气温最暖、市区景点几乎全免费，海岛停航也不影响主线；想跨年看烟花更是只有珠海。</p>
+          <p><strong>桂林</strong>风景最值，但元旦大风停航风险实在，订票前先确认退改。<strong>长沙</strong>最好吃、车次最多最灵活，但最冷、预约最麻烦，今晚就得蹲博物院的票。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>出发前 checklist</h2>
+        <div class="checklist">
+          <div class="card">
+            <h3>票</h3>
+            <p>现在就把 1/1 去程和 1/3 返程一起买掉。珠海直达只有 3 班，没票立刻转广州南中转或蛇口码头船。</p>
+          </div>
+          <div class="card">
+            <h3>房</h3>
+            <p>先订可免费取消的。长隆周边、阳朔西街、五一广场最先被抢空。</p>
+          </div>
+          <div class="card">
+            <h3>预约</h3>
+            <p>把放票时间写进闹钟：湖南博物院 20:00、橘子洲 20:00、岳麓山 00:00、漓江游船 10:00。</p>
+          </div>
+          <div class="card">
+            <h3>天气与退改</h3>
+            <p>三地都降温，薄外套加长袖叠穿，另带防风厚外套；长沙要羽绒服和防滑鞋。游船、竹筏、海岛船票买前看清退改。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 珠海 -->
+    <section class="panel" id="zhuhai" role="tabpanel" aria-labelledby="tab-zhuhai" hidden>
+      <div class="city-head">
+        <div class="photo"><img src="assets/images/zhuhai-yeli-island.jpg" alt="野狸岛与日月贝"></div>
+        <p class="city-tag" style="color:#0a7ea4">珠海 · 最省力</p>
+        <h2>长隆跨年 + 情侣路 + 海岛</h2>
+        <p>车程最短、气温最暖、市区景点几乎全免费，也是三地里唯一有跨年烟花的地方。</p>
+        <dl class="stats">
+          <div class="stat"><dt>单程车程</dt><dd>1 小时 52 分<small>深圳北 → 珠海</small></dd></div>
+          <div class="stat"><dt>二等座</dt><dd>144.5 元<small>每天仅 3 班直达</small></dd></div>
+          <div class="stat"><dt>假期天气</dt><dd>13~18℃<small>三地最暖</small></dd></div>
+          <div class="stat"><dt>人均预算</dt><dd>600~1500 元<small>不含大交通</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="section">
+        <h2>三天怎么排</h2>
+        <div class="days">
+          <div class="day">
+            <p class="day-label" style="color:#0a7ea4">Day 1</p>
+            <p>上午高铁 → 情侣路精华段（爱情邮局 → 珠海渔女 → 城市阳台 → 日月贝/野狸岛，约 5 公里，可骑行）→ 傍晚日月贝亮灯 → 夜宵拱北口岸或湾仔海鲜街。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#0a7ea4">Day 2</p>
+            <p>全天长隆海洋王国。跨年夜方案：12/31 16:00 入场，看 20:00 / 22:00 / 00:00 三场烟花加无人机。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#0a7ea4">Day 3</p>
+            <p>上午外伶仃或东澳岛跳岛 → 午后返程。风大停航就改淇澳岛红树林 + 唐家湾古镇，或圆明新园灯会。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>交通</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>高铁：深圳北 → 珠海，直达每天仅 3 班（约 09:50 / 14:39 / 18:18），约 1 小时 52~56 分；二等座 144.5 元、一等座 189.5 元、商务座 404.5 元。返程珠海 → 深圳北约 07:56 / 17:16 / 20:23。珠海站紧邻拱北口岸，出站即市区。</li>
+            <li>备选一：深圳北 → 广州南 → 珠海，广州南到珠海班次极密，约 1 小时。</li>
+            <li>备选二：蛇口码头 → 九洲港，船程约 60 分钟、单程约 140 元、每天约 18 班（7:50—21:00），在「鹏星会」小程序订票。蛇口 → 横琴（长隆）约 75 分钟。</li>
+            <li>市内：珠海没有地铁，公交 1 元起步，打车起步价 10 元；情侣路一线适合骑行和步行。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>门票与预约</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>长隆海洋王国：平日 395 元，<strong>特定日 450 元（元旦属特定日）</strong>，儿童/长者 280~315 元、青少年 315~360 元；两日票口径不一（约 590~750 元），以官网为准。12 月 1—30 日营业 10:00—20:00；12 月 31 日 10:00—次日 00:30，夜场票 229 元起。</li>
+            <li>天沐琴台无人机：12/31、1/1 19:30—19:45 常规场，12/31 23:55—00:10 特别场，免费，受天气影响可能取消。</li>
+            <li>港珠澳大桥游 193 元，需提前 1~3 天预约；海上游 158 元起、约 100 分钟。</li>
+            <li>海岛船票：香洲港出发，外伶仃普通舱 140 元、航程 70~90 分钟，东澳岛 / 桂山岛 / 万山岛 100 元；蛇口出发外伶仃 160 元约 110 分钟、桂山 120 元、东澳 160 元。岛上无门票，船票在「香洲港」「九洲港」公众号提前约 3 天实名预订。</li>
+            <li>免费：情侣路（渔女、爱情邮局、城市阳台）、日月贝 + 野狸岛、圆明新园（周五周六及法定节假日 9:00—21:00，夜场灯会另售约 48 元）、唐家湾古镇、会同古村、淇澳岛红树林、北山村。</li>
+            <li>珠海市政府 12 月 30 日已公布元旦近百项文商旅体活动，出发前刷一次官方公众号。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>风险</h2>
+        <div class="callout">
+          <p>元旦海面阵风 7~8 级，<strong>海岛航线可能停航</strong>。别把跳岛当成唯一行程，Day 3 一定要有市区备选。</p>
+          <p>直达高铁每天只有 3 班，今天没抢到就立刻转广州南中转或蛇口码头船。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>住宿与适合谁</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>住宿</h3>
+            <p>拱北 150~300 元，吉大 300~600 元，横琴长隆酒店 700 元以上（跨年夜更贵）。</p>
+          </div>
+          <div class="card">
+            <h3>适合</h3>
+            <p>想轻松躺平、带娃、情侣跨年的人。三地里唯一能「不赶景点」的地方。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>图片</h2>
+        <div class="gallery">
+          <figure>
+            <div class="photo"><img src="assets/images/zhuhai-fisher-girl.jpg" alt="珠海渔女"></div>
+            <figcaption>珠海渔女，情侣路上的城市地标</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/zhuhai-qiao-island.jpg" alt="淇澳岛与淇澳大桥"></div>
+            <figcaption>淇澳岛与淇澳大桥，停航时的市区备选</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/hzmb-bridge.jpg" alt="港珠澳大桥"></div>
+            <figcaption>港珠澳大桥，大桥游需提前 1~3 天预约</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/zhuhai-grand-theatre.jpg" alt="珠海日月贝"></div>
+            <figcaption>日月贝，傍晚亮灯后最好看</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 桂林 -->
+    <section class="panel" id="guilin" role="tabpanel" aria-labelledby="tab-guilin" hidden>
+      <div class="city-head">
+        <div class="photo"><img src="assets/images/guilin-lijiang.jpg" alt="漓江山水"></div>
+        <p class="city-tag" style="color:#1f8a4c">桂林 · 风景最值</p>
+        <h2>漓江顺流下阳朔</h2>
+        <p>风景密度最高的一条线，行程不折返：市区 → 漓江下阳朔 → 阳朔玩完返程。</p>
+        <dl class="stats">
+          <div class="stat"><dt>单程车程</dt><dd>2 小时 39 分<small>深圳北 → 桂林</small></dd></div>
+          <div class="stat"><dt>二等座</dt><dd>218 元起<small>桂林/桂林北/桂林西</small></dd></div>
+          <div class="stat"><dt>假期天气</dt><dd>5~12℃<small>风最大，1/2 有小雨</small></dd></div>
+          <div class="stat"><dt>人均预算</dt><dd>800~1500 元<small>不含大交通</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="section">
+        <h2>三天怎么排</h2>
+        <div class="days">
+          <div class="day">
+            <p class="day-label" style="color:#1f8a4c">Day 1</p>
+            <p>上午高铁 → 象鼻山（免费，需实名分时预约）→ 东西巷 + 靖江王府外围 → 傍晚两江四湖（环湖步行免费，夜游船 190~210 元）→ 桂林米粉。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#1f8a4c">Day 2</p>
+            <p>漓江精华段游船（磨盘山/竹江码头 → 阳朔，约 4 小时）→ 下午兴坪古镇（20 元背景取景地）→ 晚上西街。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#1f8a4c">Day 3</p>
+            <p>上午遇龙河竹筏 → 十里画廊骑行（电动车 30~50 元/天）→ 午后返程。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>交通</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>高铁：深圳北 → 桂林，约 2 小时 39 分，二等座 218 元起。桂林有桂林站、桂林北、桂林西三个站，买票时看清。</li>
+            <li>桂林 → 阳朔高铁约 24~30 分钟、约 25~30 元，但阳朔站在兴坪，距西街约 30 公里、40 分钟车程。行李多就直接坐漓江游船下去。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>门票与预约</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>象鼻山：免费但必须实名分时预约，小程序每天 9:00 放票、可提前 1~3 天、限流 2 万人；开放 7:00—21:30。</li>
+            <li>漓江精华段游船：三星 215 元起（磨盘山码头）、四星 360 元含自助餐（竹江码头），约 4 小时单程到阳朔；提前约 15 天预售，「漓江售票处」公众号每天 10:00 放票，今天就要查。</li>
+            <li>竹筏：杨堤—兴坪约 255 元/人；兴坪段约 140 元/人、40~60 分钟；遇龙河双人筏约 200~255 元/筏（金龙桥—旧县约 200 元/筏、约 1.5 小时）。1 米以下儿童、孕妇、70 岁以上不可乘筏。</li>
+            <li>免费：兴坪古镇、十里画廊。收费：相公山 60 元、银子岩 65 元、靖江王府 + 独秀峰 85~100 元、日月双塔登塔 28 元、印象刘三姐 198 元起。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>风险</h2>
+        <div class="callout">
+          <p>桂林 1/1 偏北风 5~6 级、阵风 7~8 级，<strong>游船和竹筏都可能停航</strong>；1/2 还有短时小雨。买票前确认退改规则，Day 2 备选是「桂林 → 阳朔高铁 + 兴坪大巴」。</p>
+          <p>高寒山区有冰冻和道路结冰。龙脊梯田（80 元、距市区约 90 公里/2 小时）元旦不建议加：冬季萧瑟、1—2 月可能结冰停缆车，3 天时间也不够。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>吃住与适合谁</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>吃住</h3>
+            <p>桂林米粉 8~12 元，啤酒鱼人均 60~100 元。阳朔西街周边住宿选择多，旺季价格上浮明显，先订可退的。</p>
+          </div>
+          <div class="card">
+            <h3>适合</h3>
+            <p>想看真正山水的人。风景密度最高，但受天气影响也最大。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>图片</h2>
+        <div class="gallery">
+          <figure>
+            <div class="photo"><img src="assets/images/guilin-xiangbishan.jpg" alt="桂林象鼻山"></div>
+            <figcaption>象鼻山，免费但必须实名分时预约</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/yangshuo-yulonghe.jpg" alt="阳朔遇龙河"></div>
+            <figcaption>遇龙河，双人筏约 200~255 元/筏</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/yangshuo-xijie.jpg" alt="阳朔西街"></div>
+            <figcaption>阳朔西街，Day 2 晚上落脚点</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/longji-terraces.jpg" alt="龙脊梯田"></div>
+            <figcaption>龙脊梯田（11 月拍摄），元旦不建议前往</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 长沙 -->
+    <section class="panel" id="changsha" role="tabpanel" aria-labelledby="tab-changsha" hidden>
+      <div class="city-head">
+        <div class="photo"><img src="assets/images/changsha-juzizhou.jpg" alt="橘子洲与橘子洲大桥"></div>
+        <p class="city-tag" style="color:#c2410c">长沙 · 最好吃</p>
+        <h2>美食 + 岳麓山 + 橘子洲</h2>
+        <p>车次最多、最容易抢到票，最不依赖天气；代价是最冷、预约门槛最高。</p>
+        <dl class="stats">
+          <div class="stat"><dt>单程车程</dt><dd>2 小时 38 分<small>深圳北 → 长沙南</small></dd></div>
+          <div class="stat"><dt>二等座</dt><dd>376.5~451.5 元<small>每天 86~93 班</small></dd></div>
+          <div class="stat"><dt>假期天气</dt><dd>2~10℃<small>三地最冷</small></dd></div>
+          <div class="stat"><dt>人均预算</dt><dd>700~1400 元<small>不含大交通</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="section">
+        <h2>三天怎么排</h2>
+        <div class="days">
+          <div class="day">
+            <p class="day-label" style="color:#c2410c">Day 1</p>
+            <p>上午高铁 → 五一广场 → IFS 国金 → 黄兴路步行街 → 坡子街 → 太平老街 → 晚上杜甫江阁亮灯（19:30）→ 冬瓜山夜市。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#c2410c">Day 2</p>
+            <p>岳麓山（南门进 → 岳麓书院 → 爱晚亭 → 山顶 → 东门出）→ 麓山南路小吃 → 下午橘子洲（小火车环洲）。</p>
+          </div>
+          <div class="day">
+            <p class="day-label" style="color:#c2410c">Day 3</p>
+            <p>上午湖南博物院（需提前预约）→ 烈士公园 → 潮宗街 → 午后返程。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>交通</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>高铁：深圳北 → 长沙南，每天 86~93 班，最快约 2 小时 35~39 分（G6008 约 2 小时 38 分），二等座约 376.5~451.5 元。</li>
+            <li>返程：长沙南 → 深圳北二等座约 376.5~394.5 元、3 小时 17~27 分（G6001 约 2 小时 58 分）。</li>
+            <li>市内：长沙南 → 五一广场，地铁 2 号线约 15~30 分钟、4 元。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>门票与预约</h2>
+        <div class="list-card">
+          <ul class="clean">
+            <li>湖南博物院：免费，提前 5 天每天 20:00 放票，周一闭馆，无现场余票。1/1—1/3 均不闭馆，但票大概率已抢空，今晚 20:00 蹲一次。</li>
+            <li>橘子洲：免费，「岳麓山 橘子洲旅游区」小程序提前 3 天每天 20:00 放票；环洲约 5 公里，小火车单程 25 元/往返 40 元（老人儿童 20 元）；地铁 2 号线橘子洲站直达。</li>
+            <li>岳麓山：免费，同一小程序提前 3 天每天 00:00 放票、分时段；索道上 30 元/下 25 元、观光车单程 20 元。11 月起索道 17:00 收班，雨天停运，1/2 有雨，别把索道当必坐。</li>
+            <li>岳麓书院：40 元，提前 1 天 00:00 放票，17:00 停止售票。</li>
+            <li>杜甫江阁：19:30 亮灯，外观免费；登阁需预约/购票（口径不一，以现场公告为准）。</li>
+            <li>橘子洲每周六烟花已取消，别按旧攻略去等烟花。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>风险</h2>
+        <div class="callout">
+          <p>长沙是三地里最冷的：1/2 只有 2~5℃ 且有分散小雨，1/3 清晨 0℃ 有霜冻。备好羽绒服和防滑鞋，岳麓山石阶湿滑。</p>
+          <p>12 月 28 日的前期预报曾提过 1/2 有雨夹雪或小雪，若成真，岳麓山和橘子洲的体验会打折。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>吃住与适合谁</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>必吃</h3>
+            <p>茶颜悦色、黑色经典臭豆腐、糖油粑粑、小炒黄牛肉、笨萝卜；夜市去南门口、冬瓜山、四方坪。</p>
+          </div>
+          <div class="card">
+            <h3>住宿</h3>
+            <p>五一广场/黄兴广场经济型 200~350 元、中端 350~600 元；溁湾镇 120~250 元；大学城 150~300 元。</p>
+          </div>
+          <div class="card">
+            <h3>适合</h3>
+            <p>以吃为主、喜欢城市烟火气的人。三地里最不依赖天气，缺点是预约门槛高。</p>
+          </div>
+          <div class="card">
+            <h3>预约提醒</h3>
+            <p>博物院 20:00、橘子洲 20:00、岳麓山 00:00、岳麓书院提前 1 天 00:00，四个闹钟缺一不可。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>图片</h2>
+        <div class="gallery">
+          <figure>
+            <div class="photo"><img src="assets/images/changsha-yuelushan.jpg" alt="岳麓山"></div>
+            <figcaption>岳麓山，免费但需分时段预约</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/changsha-yuelu-shuyuan.jpg" alt="岳麓书院"></div>
+            <figcaption>岳麓书院，40 元，17:00 停止售票</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/changsha-aiwanting.jpg" alt="爱晚亭"></div>
+            <figcaption>爱晚亭，岳麓山南门进山顺路</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/changsha-dufujiangge.jpg" alt="杜甫江阁"></div>
+            <figcaption>杜甫江阁，19:30 亮灯</figcaption>
+          </figure>
+          <figure>
+            <div class="photo"><img src="assets/images/changsha-hunan-museum.jpg" alt="湖南博物院"></div>
+            <figcaption>湖南博物院，提前 5 天 20:00 放票，无现场余票</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多路线 -->
+    <section class="panel" id="more" role="tabpanel" aria-labelledby="tab-more" hidden>
+      <div class="section" style="margin-top:40px">
+        <h2>另外五条主力路线</h2>
+        <p class="lead">第一版整理的出深路线，车程都在 3 小时以内，供参考。</p>
+
+        <article class="route">
+          <div class="route-head"><h3>潮汕：古城 + 美食 + 海岛</h3><span>首选 · 人均 800~1500 元</span></div>
+          <div class="photo"><img src="assets/images/paifangjie.jpg" alt="潮州牌坊街"></div>
+          <p class="route-meta">深圳北 → 潮汕站，最快约 1 小时 29 分，二等座 135 元起；每日约 150 班，最容易抢到票。到潮州选「潮汕站」，出站坐 K1/K2 公交约 8~10 元、40 分钟进古城。</p>
+          <ol>
+            <li>Day 1：潮州古城牌坊街逛吃 → 开元寺 → 滨江长廊看广济桥「过河拆桥」→ 20:00 灯光秀 → 夜宵牛肉火锅</li>
+            <li>Day 2：高铁 15 分钟到汕头 → 小公园骑楼群 → 龙眼南路小吃街 → 晚上牛肉火锅</li>
+            <li>Day 3：南澳岛长山尾灯塔 → 青澳湾 → 北回归线「自然之门」→ 午后返程</li>
+          </ol>
+        </article>
+
+        <article class="route">
+          <div class="route-head"><h3>郴州：晨雾 + 丹霞 + 雾凇</h3><span>出省首选 · 人均 1000~1600 元</span></div>
+          <div class="photo"><img src="assets/images/dongjiang-lake-fog.jpg" alt="东江湖晨雾"></div>
+          <p class="route-meta">深圳北 → 郴州西，最快约 1 小时 45 分，二等座 229.5 元起。到站后去莽山还要换乘旅游专线或包车，别把高铁时间当成全程时间。</p>
+          <ol>
+            <li>Day 1：下午高椅岭（丹霞地貌 + 碧水）→ 晚上裕后街</li>
+            <li>Day 2：清晨东江湖看晨雾（上午 10 点前最好）→ 下午莽山五指峰或莽山森林温泉</li>
+            <li>Day 3：上午莽山栈道或泡温泉 → 下午返深</li>
+          </ol>
+        </article>
+
+        <article class="route">
+          <div class="route-head"><h3>惠州：看海 + 泡汤</h3><span>最省力，自驾 · 人均 700~1300 元</span></div>
+          <div class="photo"><img src="assets/images/xunliao-bay.jpg" alt="惠州巽寮湾"></div>
+          <p class="route-meta">深圳自驾约 1.5 小时到巽寮湾/双月湾；高铁约 35 分钟到惠州南。适合情侣、朋友小团、带父母。</p>
+          <ol>
+            <li>Day 1：住一线海景房，傍晚沙滩走走，晚饭海鲜大排档</li>
+            <li>Day 2：上大星山观景台看双月湾全景 → 下午转南昆山泡温泉</li>
+            <li>Day 3：睡到自然醒，吃顿农家菜，午前返深</li>
+          </ol>
+        </article>
+
+        <article class="route">
+          <div class="route-head"><h3>江门：开平碉楼 + 赤坎古镇</h3><span>最有年代感 · 人均 800~1400 元</span></div>
+          <div class="photo"><img src="assets/images/kaiping-diaolou.jpg" alt="开平自力村碉楼"></div>
+          <p class="route-meta">深圳自驾约 2.5 小时；高铁可到开平南站。适合喜欢老建筑、爱拍照、想避开人潮的人。</p>
+          <ol>
+            <li>Day 1：到赤坎，逛古镇骑楼，晚上看夜景</li>
+            <li>Day 2：自力村 → 立园 → 马降龙，一天看三种碉楼群，中午在塘口吃煲仔饭</li>
+            <li>Day 3：台山梅家大院或古劳水乡，下午返程</li>
+          </ol>
+        </article>
+
+        <article class="route">
+          <div class="route-head"><h3>韶关：丹霞山 + 南华寺</h3><span>登高迎新 · 人均 800~1400 元</span></div>
+          <div class="photo"><img src="assets/images/danxia-mountain.jpg" alt="韶关丹霞山"></div>
+          <p class="route-meta">深圳北 → 韶关站，最快约 1 小时 20 分，二等座 174.5 元起；到站转车约半小时到丹霞山。适合想爬山、想祈福的人。</p>
+          <ol>
+            <li>Day 1：下午走阳元山线路，住景区门口</li>
+            <li>Day 2：早起登长老峰看日出云海，上午走完主景区，下午转南华寺</li>
+            <li>Day 3：上午在寺里慢慢逛，中午吃客家菜，返深</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="section">
+        <h2>备选速查</h2>
+        <p class="lead">深圳北/福田出发的高铁直达参考。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>目的地</th><th>最短车程</th><th>二等座</th><th>亮点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="nowrap">佛山 / 顺德</td><td class="nowrap">58 分钟</td><td class="nowrap">88.5 元起</td><td>祖庙醒狮、清晖园、双皮奶</td></tr>
+              <tr><td class="nowrap">清远</td><td class="nowrap">57 分钟</td><td class="nowrap">111.5 元起</td><td>英西峰林、温泉、清远鸡</td></tr>
+              <tr><td class="nowrap">珠海</td><td class="nowrap">1 小时 52 分</td><td class="nowrap">144.5 元起</td><td>长隆、情侣路、海岛</td></tr>
+              <tr><td class="nowrap">衡阳（南岳衡山）</td><td class="nowrap">2 小时 8 分</td><td class="nowrap">306.5 元起</td><td>12 月 19 日已下雪，冬季有雾凇</td></tr>
+              <tr><td class="nowrap">厦门</td><td class="nowrap">2 小时 37 分</td><td class="nowrap">228 元起</td><td>鼓浪屿、环岛路</td></tr>
+              <tr><td class="nowrap">桂林</td><td class="nowrap">2 小时 39 分</td><td class="nowrap">218 元起</td><td>漓江、阳朔</td></tr>
+              <tr><td class="nowrap">长沙</td><td class="nowrap">2 小时 33 分</td><td class="nowrap">394.5 元起</td><td>美食、橘子洲</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>行程与预算为参考估算，门票、房价、车次、放票时间请以官方渠道实时信息为准；天气可能随时调整，出发前一天务必再刷一次预报。</p>
+      <p>假期安排依据国务院办公厅 2027 年部分节假日安排通知（国办发明电〔2026〕10 号）。天气来自珠海市气象台、长沙市气象台、桂林气象与深圳市气象局 12 月 29—30 日预报。车次票价来自 12306 与各地交通部门公开信息。门票预约信息来自各景区官方公众号与小程序。</p>
+      <p>本页未使用小红书登录态：访问 xiaohongshu.com 被本机保存的浏览器权限设置拦截，因此内容来自公开网页检索，图片来自维基共享资源。</p>
+      <details>
+        <summary>图片来源与授权</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>文件</th><th>内容</th><th>作者</th><th>授权</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="nowrap">zhuhai-grand-theatre.jpg</td><td>珠海日月贝与得月坊</td><td>钉钉</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">zhuhai-yeli-island.jpg</td><td>野狸岛与日月贝</td><td>Daniel Lu (dllu)</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">zhuhai-fisher-girl.jpg</td><td>珠海渔女</td><td>钉钉</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">zhuhai-qiao-island.jpg</td><td>淇澳岛与淇澳大桥</td><td>Charlie fong</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">hzmb-bridge.jpg</td><td>港珠澳大桥</td><td>Nissangeniss</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">guilin-xiangbishan.jpg</td><td>桂林象鼻山</td><td>xiquinhosilva</td><td>CC BY 2.0</td></tr>
+              <tr><td class="nowrap">guilin-lijiang.jpg</td><td>漓江山水</td><td>Charlie fong</td><td>Public domain</td></tr>
+              <tr><td class="nowrap">yangshuo-yulonghe.jpg</td><td>阳朔遇龙河</td><td>Zhangzhugang</td><td>CC BY-SA 3.0</td></tr>
+              <tr><td class="nowrap">yangshuo-xijie.jpg</td><td>阳朔西街</td><td>Gisling</td><td>CC BY 2.5</td></tr>
+              <tr><td class="nowrap">longji-terraces.jpg</td><td>龙脊梯田</td><td>King of Hearts</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">changsha-juzizhou.jpg</td><td>橘子洲与橘子洲大桥</td><td>維基小霸王</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">changsha-yuelushan.jpg</td><td>岳麓山</td><td>維基小霸王</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">changsha-yuelu-shuyuan.jpg</td><td>岳麓书院</td><td>Zhangzhugang</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">changsha-aiwanting.jpg</td><td>爱晚亭</td><td>Junchong</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">changsha-dufujiangge.jpg</td><td>杜甫江阁</td><td>Cncs wikipedia</td><td>CC BY-SA 3.0</td></tr>
+              <tr><td class="nowrap">changsha-hunan-museum.jpg</td><td>湖南博物院</td><td>Siyuwj</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">paifangjie.jpg</td><td>潮州牌坊街</td><td>Sgnpkd</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">dongjiang-lake-fog.jpg</td><td>郴州东江湖晨雾</td><td>Karantang123</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">xunliao-bay.jpg</td><td>惠州巽寮湾</td><td>Alice Fuweixia</td><td>CC BY-SA 4.0</td></tr>
+              <tr><td class="nowrap">kaiping-diaolou.jpg</td><td>开平自力村碉楼</td><td>Stefan Fussan</td><td>CC BY-SA 3.0</td></tr>
+              <tr><td class="nowrap">danxia-mountain.jpg</td><td>韶关丹霞山</td><td>Mx. Granger</td><td>CC0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+      var tabbar = document.querySelector('.tabbar');
+      var scroller = document.querySelector('.tabbar-inner');
+
+      function activate(id, scroll) {
+        var found = false;
+        tabs.forEach(function (tab) {
+          var on = tab.dataset.target === id;
+          if (on) found = true;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+          if (on && scroller) {
+            scroller.scrollTo({
+              left: tab.offsetLeft - (scroller.clientWidth - tab.clientWidth) / 2,
+              behavior: 'smooth'
+            });
+          }
+        });
+        if (!found) return;
+        panels.forEach(function (panel) { panel.hidden = panel.id !== id; });
+        if (scroll) {
+          window.scrollTo({ top: Math.max(0, tabbar.offsetTop - 52), behavior: 'smooth' });
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          history.replaceState(null, '', '#' + tab.dataset.target);
+          activate(tab.dataset.target, true);
+        });
+        tab.addEventListener('keydown', function (event) {
+          var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          event.preventDefault();
+          var next = tabs[(index + step + tabs.length) % tabs.length];
+          next.focus();
+          history.replaceState(null, '', '#' + next.dataset.target);
+          activate(next.dataset.target, false);
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        activate(location.hash.slice(1), false);
+      });
+
+      activate(location.hash.slice(1) || 'overview', false);
+    })();
+  </script>
+</body>
+</html>
