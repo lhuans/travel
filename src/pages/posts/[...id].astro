@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import { fmtDate, publishedPosts, withBase } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = publishedPosts(await getCollection('posts'));
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prev: posts[i + 1] ?? null,
+      next: posts[i - 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  prev: CollectionEntry<'posts'> | null;
+  next: CollectionEntry<'posts'> | null;
+}
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={`${post.data.title} · ${SITE.name}`} description={post.data.description}>
+  <article>
+    <header class="post-head">
+      <p class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+        {post.data.updatedDate && (
+          <span>
+            {' '}· 更新于 {fmtDate(post.data.updatedDate)}
+          </span>
+        )}
+      </p>
+      <h1>{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <div class="tags">
+          {post.data.tags.map((tag) => (
+            <a class="tag" href={withBase(`/tags/${tag}/`)}># {tag}</a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="post-nav" aria-label="文章导航">
+      {prev && (
+        <a class="prev" href={withBase(`/posts/${prev.id}/`)}>
+          <span class="dir">← 更早一篇</span>
+          {prev.data.title}
+        </a>
+      )}
+      {next && (
+        <a class="next" href={withBase(`/posts/${next.id}/`)}>
+          <span class="dir">更新一篇 →</span>
+          {next.data.title}
+        </a>
+      )}
+    </nav>
+  </article>
+</Base>

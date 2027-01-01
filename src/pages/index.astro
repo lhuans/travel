@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../site.config';
+import { publishedPosts } from '../utils';
+
+const posts = publishedPosts(await getCollection('posts'));
+---
+
+<Base>
+  <section class="hero">
+    <p class="hero-eyebrow">Blog</p>
+    <h1>{SITE.name}</h1>
+    <p class="hero-sub">{SITE.description}</p>
+  </section>
+
+  <section class="post-list" aria-label="文章列表">
+    {posts.map((post) => <PostCard post={post} />)}
+    {posts.length === 0 && <p class="empty">还没有文章，去 src/content/posts/ 写第一篇吧。</p>}
+  </section>
+</Base>

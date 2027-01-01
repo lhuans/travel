@@ -1,0 +1,72 @@
+---
+const THEMES = [
+  { value: 'auto', label: '跟随系统' },
+  { value: 'light', label: '浅色' },
+  { value: 'dark', label: '暗色' },
+  { value: 'paper', label: '纸质' },
+  { value: 'bamboo', label: '青竹' },
+];
+---
+
+<details class="theme-switcher" id="theme-switcher">
+  <summary aria-label="切换皮肤" title="切换皮肤">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="8.5" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
+      <circle cx="15.5" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
+      <path d="M12 21a9 9 0 0 0 0-18"></path>
+      <path d="M12 21c-2.5 0-4-2-4-4.5S10 13 12 13s4 .5 4-1.5"></path>
+    </svg>
+  </summary>
+  <div class="theme-menu" role="menu" aria-label="皮肤">
+    {THEMES.map((t) => (
+      <button type="button" role="menuitemradio" class="theme-option" data-theme-value={t.value}>
+        <span class="theme-swatch" data-swatch={t.value} aria-hidden="true"><i /><i /><i /></span>
+        <span>{t.label}</span>
+        <svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </button>
+    ))}
+  </div>
+</details>
+
+<script>
+  const details = document.getElementById('theme-switcher') as HTMLDetailsElement | null;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.theme-option'));
+
+  function storedTheme(): string {
+    try {
+      return localStorage.getItem('travel-theme') || 'auto';
+    } catch {
+      return 'auto';
+    }
+  }
+
+  function sync() {
+    const current = storedTheme();
+    buttons.forEach((b) => b.classList.toggle('active', b.dataset.themeValue === current));
+  }
+
+  buttons.forEach((b) => {
+    b.addEventListener('click', () => {
+      const value = b.dataset.themeValue ?? 'auto';
+      (window as unknown as { __setTheme?: (v: string) => void }).__setTheme?.(value);
+      sync();
+      details?.removeAttribute('open');
+    });
+  });
+
+  // 点击面板外或按 Esc 时收起
+  document.addEventListener('click', (e) => {
+    if (details?.open && !details.contains(e.target as Node)) details.removeAttribute('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') details?.removeAttribute('open');
+  });
+
+  sync();
+</script>

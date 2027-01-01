@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+import { withBase } from '../utils';
+---
+
+<Base title={`关于 · ${SITE.name}`} description="关于博主和这个博客。">
+  <header class="page-head">
+    <p class="post-meta">关于</p>
+    <h1>你好，我是 {SITE.author}</h1>
+  </header>
+  <div class="prose page-body">
+    <p>
+      这里是我的个人博客，写旅行、生活，偶尔写点技术。第一篇文章是一份
+      2027 元旦离开深圳的出行攻略，之后会有更多。
+    </p>
+    <p>
+      博客基于 Astro 构建，纯静态托管在 GitHub Pages上，不需要自己的服务器。
+      文章就是 Markdown 文件，写完 push 即发布。
+    </p>
+    <ul>
+      <li>想订阅更新：<a href={withBase('/rss.xml')}>RSS</a></li>
+      <li>想联系我：仓库 <code>src/site.config.ts</code> 里可以加上你的联系方式</li>
+    </ul>
+  </div>
+</Base>

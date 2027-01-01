@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# 仓库里任何文件有变动(推送到 main)就重新部署;也可在 Actions 页面手动触发
+# 推送到 main 自动构建并发布;也可在 Actions 页面手动触发
 on:
   push:
     branches: [main]
@@ -26,14 +26,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # 站点就是仓库根目录(index.html + assets/),整个目录打包上传
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: dist
 
       - name: Deploy
         id: deployment

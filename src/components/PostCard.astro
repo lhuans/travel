@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate, withBase } from '../utils';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const minutes = Math.max(1, Math.round((post.body?.length ?? 0) / 400));
+const url = withBase(`/posts/${post.id}/`);
+---
+
+<article class="post-card">
+  <a class="post-card-link" href={url}>
+    <p class="post-meta">
+      <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+      · 约 {minutes} 分钟
+    </p>
+    <h2>{post.data.title}</h2>
+    {post.data.description && <p class="post-desc">{post.data.description}</p>}
+  </a>
+  {post.data.tags.length > 0 && (
+    <div class="tags">
+      {post.data.tags.map((tag) => (
+        <a class="tag" href={withBase(`/tags/${tag}/`)}># {tag}</a>
+      ))}
+    </div>
+  )}
+</article>

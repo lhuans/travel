@@ -1,0 +1,93 @@
+---
+import '../styles/themes.css';
+import '../styles/global.css';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import { SITE } from '../site.config';
+import { withBase } from '../utils';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title ?? SITE.fullName;
+const desc = description ?? SITE.description;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.fullName} href={withBase('/rss.xml')} />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      // 皮肤初始化：先于首屏渲染执行，避免闪白。
+      // 取值：localStorage 的 travel-theme ∈ {auto, light, dark, paper, bamboo}
+      (function () {
+        var KEY = 'travel-theme';
+        function stored() {
+          try {
+            return localStorage.getItem(KEY) || 'auto';
+          } catch (e) {
+            return 'auto';
+          }
+        }
+        function apply() {
+          var v = stored();
+          if (v === 'auto') {
+            v = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = v;
+        }
+        apply();
+        window
+          .matchMedia('(prefers-color-scheme: dark)')
+          .addEventListener('change', function () {
+            if (stored() === 'auto') apply();
+          });
+        window.__setTheme = function (v) {
+          try {
+            localStorage.setItem(KEY, v);
+          } catch (e) {
+            /* 忽略隐私模式下的写入失败 */
+          }
+          apply();
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href={withBase('/')}>
+          <span class="brand-mark">路</span>
+          <span>{SITE.name}</span>
+        </a>
+        <nav class="nav-links">
+          {SITE.nav.map((item) => <a href={withBase(item.path)}>{item.label}</a>)}
+          <ThemeSwitcher />
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© {year} {SITE.author} · {SITE.fullName}</span>
+        <span>
+          <a href={withBase('/rss.xml')}>RSS 订阅</a>
+          · 由 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+          驱动，托管于 GitHub Pages
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
