@@ -1,3 +1,12 @@
+# 单包 workspace：packages 声明让本文件在所有 pnpm 版本下都生效。
+packages:
+  - '.'
+
 # 依赖供应链政策：发布不满 24 小时（1440 分钟）的包版本不进入解析与构建。
-# CI 与本地都读这份配置；如遇紧急修复版本被拦，可临时调小此值。
 minimumReleaseAge: 1440
+
+# 允许 esbuild / sharp 的 postinstall（其平台二进制本就是 optionalDependencies，
+# 脚本只做校验）。不声明会在 pnpm 11 的 strictDepBuilds 下安装直接报错退出。
+allowBuilds:
+  esbuild: true
+  sharp: true
