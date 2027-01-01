@@ -1,15 +1,13 @@
 import { defineConfig } from 'astro/config';
 import remarkBaseUrl from './src/plugins/remark-base-url.mjs';
 
-// 部署在 GitHub Pages 项目页：https://lhuans.github.io/travel/
-// 如果以后绑定独立域名或部署到根路径，把 base 改成 '' 即可。
-const BASE = '/travel';
-
+// 部署在 GitHub Pages 自定义域名（根路径）：https://demo.lhuans.xyz
+// 注意：GitHub Pages 项目站点绑定自定义域名后，会在域名根路径提供服务（无 /repo 前缀）。
+// 如果以后改回 username.github.io/repo 形式的地址，需要加回 base: '/repo'，
+// 并在 markdown.remarkPlugins 里给 remarkBaseUrl 传入该前缀（数组形式 [插件, 前缀]）。
 export default defineConfig({
-  site: 'https://lhuans.github.io',
-  base: BASE,
+  site: 'https://demo.lhuans.xyz',
   markdown: {
-    // 数组形式 [插件, 参数]：unified 会用 BASE 调用工厂函数
-    remarkPlugins: [[remarkBaseUrl, BASE]],
+    remarkPlugins: [remarkBaseUrl],
   },
 });

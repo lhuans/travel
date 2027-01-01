@@ -8,7 +8,7 @@
 
 ```bash
 pnpm install
-pnpm run dev        # http://localhost:4321/travel/
+pnpm run dev        # http://localhost:4321/
 ```
 
 ## 发文章
@@ -46,12 +46,12 @@ pnpm run dev        # http://localhost:4321/travel/
 
 ## 部署
 
-推送到 main 后 GitHub Actions 自动构建并发布到 GitHub Pages。站点地址由 `astro.config.mjs` 的 `site` + `base` 决定，当前为 https://lhuans.github.io/travel/ ；以后绑定独立域名时把 `base` 改成空字符串即可。
+推送到 main 后 GitHub Actions 自动构建并发布到 GitHub Pages，自定义域名 **https://demo.lhuans.xyz**（绑定在仓库 Settings → Pages；`public/CNAME` 让部署产物始终携带域名，防止重新部署后绑定丢失）。
 
 ## 常见问题
 
 - 构建后文章正文是空的？清缓存重试：`rm -rf node_modules/.astro && pnpm run build`。Astro 内容层会按文件 digest 跳过未变化文件的重新渲染，改过插件或配置后可能需要清缓存。
-- Markdown 里图片统一写 `/assets/images/xxx.jpg`，构建时会自动加上站点 base 前缀（`src/plugins/remark-base-url.mjs`），不需要手写 `/travel/...`。
+- Markdown 里图片统一写 `/assets/images/xxx.jpg`（对应 `public/assets/images/`）；当前部署在域名根路径，直接生效。若以后改用子路径部署，`src/plugins/remark-base-url.mjs` 会自动补 base 前缀。
 
 ## 图片授权
 
